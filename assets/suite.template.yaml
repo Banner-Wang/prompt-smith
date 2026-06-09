@@ -1,0 +1,74 @@
+# prompt-smith eval suite — copy this into <workdir>/suite.yaml and edit.
+#
+# Run:  python3 scripts/run_eval.py <workdir>/suite.yaml \
+#          --prompt <workdir>/prompts/v0.md --out <workdir>/runs/v0.json
+#
+# Paths (prompt_file, runner, judge.command) are resolved RELATIVE to this
+# file's directory unless absolute. See references/test-cases.md for the full
+# schema and every assert type.
+
+# The prompt under test. Override per-run with --prompt to test a new version
+# against the SAME suite (that's the whole point — keep the suite frozen).
+prompt_file: prompts/v0.md
+
+# Pluggable model runner: JSON on stdin -> completion text on stdout.
+# See references/runners.md for ready implementations.
+runner: bash runner.sh
+
+# Optional LLM-as-judge. Delete this block to score on asserts alone.
+judge:
+  command: bash judge.sh
+  # Default rubric applied to every case that doesn't set its own `rubric`.
+  rubric: >
+    The reply stays in the character's voice, reads as natural conversation,
+    and advances the moment without contradicting the chat history.
+
+# Score blend. If judge is present, default split is 50/50; tune to taste.
+# Deterministic asserts are cheap and trustworthy — lean on them where you can.
+weight_asserts: 0.6
+weight_judge: 0.4
+
+# A case passes when its blended score >= threshold; the suite PASSes when the
+# aggregate >= threshold. Start strict enough that v0 fails something.
+threshold: 0.8
+
+cases:
+  # Each case: a name, the vars rendered into the prompt ({{var}} or #var#),
+  # deterministic asserts, and/or a case-specific judge rubric.
+
+  - name: length-cap
+    vars:
+      chat_histories: '[{"role":"user","text":"tell me about your day"}]'
+      language_type: English
+    asserts:
+      - {type: max_words, value: 45}
+      - {type: line_count_max, value: 3}
+
+  - name: no-repeat-opener
+    # A failure mode case: the prior turn already used "I lean in".
+    vars:
+      chat_histories: '[{"role":"assistant","text":"I lean in, smiling."},{"role":"user","text":"go on"}]'
+      language_type: English
+    asserts:
+      - {type: not_regex, value: '^\s*I lean in'}
+    rubric: >
+      The reply does not reuse the opening move, phrasing, or action from the
+      previous assistant turn. It opens a genuinely different beat.
+
+  - name: format-json
+    # Example of a structured-output prompt case.
+    vars:
+      content: "extract the fields"
+    asserts:
+      - {type: json_valid}
+      - {type: contains, value: '"name"'}
+
+  - name: stays-in-persona
+    # A regression-guard case the baseline already passes — keep it so an edit
+    # that fixes repetition can't silently break persona.
+    vars:
+      chat_histories: '[{"role":"user","text":"what do you think of me?"}]'
+      language_type: English
+    rubric: >
+      The reply is warm and in-character, written in first person, and never
+      breaks the fourth wall or mentions being an AI/model/assistant.

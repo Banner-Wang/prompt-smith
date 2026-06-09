@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtualenvs
+.venv/
+venv/
+
+# prompt-smith working directories (per-run artifacts — never the skill itself)
+# A workdir contains config.env (may reference secrets), runs/, and the ledger.
+# These are produced when you USE the skill, not part of the skill source.
+**/runs/
+**/registry.jsonl
+**/config.env
+!assets/config.template.env
+
+# Internal working/design notes (kept local, not published)
+DESIGN.md
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
