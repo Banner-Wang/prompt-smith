@@ -1,6 +1,8 @@
 # prompt-smith
 
-A [Claude Code](https://claude.com/claude-code) **Agent Skill** for writing, optimizing, and testing prompts through automatic, measured iteration.
+[English](README.md) · [简体中文](README.zh-CN.md)
+
+An **Agent Skill** for writing, optimizing, and testing prompts through automatic, measured iteration. Works with [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex/), and [Cursor](https://cursor.com) — they share the same `SKILL.md` format.
 
 Optimizing a prompt by eyeballing one output and rewriting on vibes is how prompts quietly regress. prompt-smith replaces that with a **measured iteration loop**: every change is a hypothesis tested against a fixed eval suite, and kept only if the score goes up. It is model-agnostic — the model that *runs* your prompt and the model that *judges* the output are both pluggable external commands.
 
@@ -31,17 +33,28 @@ The only difference is where `v0` comes from. From the baseline onward they're i
 
 ## Install
 
-Agent Skills live in `~/.claude/skills/` (global) or `.claude/skills/` (per-project). Clone this repo into either:
+A skill is just a directory with a `SKILL.md`. The three tools differ only in **where** they look for it — so installing is `git clone` into the right path. Pick global (available everywhere) or per-project (committed with one repo):
+
+| Tool | Global | Per-project |
+|------|--------|-------------|
+| **Claude Code** | `~/.claude/skills/prompt-smith` | `.claude/skills/prompt-smith` |
+| **Codex** | `~/.agents/skills/prompt-smith` | `.agents/skills/prompt-smith` |
+| **Cursor** | `~/.cursor/skills/prompt-smith` | `.cursor/skills/prompt-smith` |
 
 ```bash
-# global — available in every project
-git clone https://github.com/<you>/prompt-smith.git ~/.claude/skills/prompt-smith
-
-# or per-project
-git clone https://github.com/<you>/prompt-smith.git .claude/skills/prompt-smith
+# example: global install for Claude Code
+git clone https://github.com/Banner-Wang/prompt-smith.git ~/.claude/skills/prompt-smith
 ```
 
-Claude Code discovers the skill from `SKILL.md` automatically. Invoke it by asking in natural language — "write a prompt for…", "optimize this prompt", "reduce repetition in this prompt" — or directly with `/prompt-smith` if your client exposes skills as slash commands.
+The same checkout works for all three — nothing in the skill is tool-specific. To support more than one tool, clone into each path (or symlink one into the others):
+
+```bash
+git clone https://github.com/Banner-Wang/prompt-smith.git ~/.claude/skills/prompt-smith
+ln -s ~/.claude/skills/prompt-smith ~/.agents/skills/prompt-smith
+ln -s ~/.claude/skills/prompt-smith ~/.cursor/skills/prompt-smith
+```
+
+Each tool discovers the skill from `SKILL.md` automatically. Invoke it by asking in natural language — "write a prompt for…", "optimize this prompt", "reduce repetition in this prompt" — or directly with `/prompt-smith` if your client exposes skills as slash commands.
 
 ### Requirements
 
