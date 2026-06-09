@@ -2,6 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/Banner-Wang/prompt-smith/actions/workflows/ci.yml/badge.svg)](https://github.com/Banner-Wang/prompt-smith/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 一个用于**编写、优化、测试 prompt** 的 **Agent Skill**，核心是自动、可度量的迭代。兼容 [Claude Code](https://claude.com/claude-code)、[Codex](https://openai.com/codex/) 和 [Cursor](https://cursor.com)——三者共用同一份 `SKILL.md` 格式。
 
 凭感觉看一条输出不顺眼就重写 prompt，是 prompt 质量悄悄退化的根源。prompt-smith 用一个**可度量的迭代闭环**取而代之：每一次改动都是一个假设，拿固定的评测集来检验，只有分数上升才保留。它与模型无关——*运行* prompt 的模型和*评判*输出的模型都是可插拔的外部命令。

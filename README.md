@@ -1,5 +1,8 @@
 # prompt-smith
 
+[![CI](https://github.com/Banner-Wang/prompt-smith/actions/workflows/ci.yml/badge.svg)](https://github.com/Banner-Wang/prompt-smith/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 An **Agent Skill** for writing, optimizing, and testing prompts through automatic, measured iteration. Works with [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex/), and [Cursor](https://cursor.com) — they share the same `SKILL.md` format.
